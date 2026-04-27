@@ -3,18 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>智能客服</title>
+    <title>DeepSeek 智能客服</title>
     <style>
         body { font-family: sans-serif; max-width: 600px; margin: 50px auto; padding: 0 20px; }
         #chat-box { border:1px solid #ccc; height:400px; overflow-y:auto; padding:10px; margin-bottom:10px; }
-        .user { text-align:right; color:blue; }
-        .bot { text-align:left; color:green; }
+        .user { text-align:right; color:blue; margin:5px 0; }
+        .bot { text-align:left; color:green; margin:5px 0; }
         input[type="text"] { width:80%; padding:8px; }
         button { padding:8px 15px; }
     </style>
 </head>
 <body>
-    <h1>智能客服聊天</h1>
+    <h1>🤖 DeepSeek 客服</h1>
     <div id="chat-box"></div>
     <input type="text" id="user-input" placeholder="输入你的问题..." />
     <button onclick="sendMessage()">发送</button>
@@ -28,15 +28,15 @@
             input.value = "";
 
             try {
-                const response = await fetch("/chat", {
+                const res = await fetch("/chat", {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ message: message })
+                    body: JSON.stringify({ message })
                 });
-                const data = await response.json();
+                const data = await res.json();
                 appendMessage("bot", data.reply);
             } catch (err) {
-                appendMessage("bot", "请求失败，请检查网络或后端服务。");
+                appendMessage("bot", "请求失败，请检查网络或后端。");
             }
         }
 
@@ -49,7 +49,6 @@
             box.scrollTop = box.scrollHeight;
         }
 
-        // 回车发送
         document.getElementById("user-input").addEventListener("keypress", function(e) {
             if (e.key === "Enter") sendMessage();
         });
